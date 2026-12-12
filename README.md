@@ -352,7 +352,7 @@ Screenshot hasil praktikum disimpan di folder `screenshot`.
 
 ### A. Registrasi dan Password
 
-![Registrasi Berhasil](screenshot/registerberhasil.png)
+![Registrasi Berhasil](screenshot/registberhasil.png)
 
 ![Password Hash](screenshot/passwordhash.png)
 
@@ -390,7 +390,7 @@ Akun yang digunakan untuk pengujian registrasi dan login:
 | Keterangan | Data |
 |---|---|
 | Nama | Nadya |
-| Email | nadya_praktikum11@gmail.com |
+| Email | nadyapraktikum11@gmail.com |
 | Role | user |
 
 Password tidak dicantumkan dalam README untuk menjaga keamanan akun.
