@@ -3,8 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Praktikum 10 - CRUD Barang</title>
-
+    <title>Praktikum 11 - Autentikasi Pengguna</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -84,7 +83,7 @@
 <body>
 
 <header>
-    <h1>Aplikasi CRUD Barang - Praktikum 10</h1>
+    <h1>Aplikasi CRUD Barang dan Autentikasi - Praktikum 11</h1>
 </header>
 
 <div class="layout">

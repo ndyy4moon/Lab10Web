@@ -262,3 +262,197 @@ Melalui praktikum ini, konsep OOP pada PHP diterapkan menggunakan class
 Form dan Database. Struktur modular, template, dan routing membantu
 membuat susunan aplikasi lebih terorganisir serta memudahkan pengelolaan
 halaman dan data CRUD.
+
+---
+
+# Praktikum 11 – Autentikasi dan Manajemen Sesi PHP
+
+## 13. Deskripsi Praktikum
+
+Praktikum 11 membahas penerapan autentikasi dan manajemen sesi menggunakan PHP. Pada praktikum ini, project Praktikum 10 dikembangkan dengan menambahkan fitur registrasi, login, logout, dashboard, serta pembatasan hak akses berdasarkan role pengguna.
+
+## 14. Tujuan Praktikum
+
+1. Memahami konsep authentication dan authorization.
+2. Membuat fitur registrasi pengguna.
+3. Menerapkan login menggunakan `password_hash()` dan `password_verify()`.
+4. Mengelola sesi pengguna menggunakan PHP Session.
+5. Membatasi akses halaman berdasarkan status login.
+6. Menerapkan hak akses berdasarkan role user dan admin.
+
+## 15. Struktur Folder
+
+Struktur folder project setelah pengembangan Praktikum 11:
+
+```text
+lab10_php_oop/
+├── class/
+│   ├── auth.php
+│   ├── database.php
+│   └── form.php
+├── module/
+│   ├── admin/
+│   │   └── kelola.php
+│   ├── artikel/
+│   ├── auth/
+│   │   ├── register.php
+│   │   ├── login.php
+│   │   └── logout.php
+│   ├── barang/
+│   └── dashboard/
+│       └── index.php
+├── template/
+│   ├── header.php
+│   ├── sidebar.php
+│   └── footer.php
+├── screenshot/
+├── config.php
+├── index.php
+├── .htaccess
+└── README.md
+```
+
+## 16. Konfigurasi Database
+
+Database yang digunakan masih sama, yaitu `latihan1`.
+
+Pada Praktikum 11 ditambahkan tabel `users` untuk menyimpan informasi akun pengguna.
+
+Struktur tabel `users`:
+
+| Field | Tipe Data | Keterangan |
+|---|---|---|
+| id | INT | Primary Key |
+| nama | VARCHAR(100) | Nama pengguna |
+| email | VARCHAR(100) | Email pengguna |
+| password_hash | VARCHAR(255) | Password dalam bentuk hash |
+| role | VARCHAR(20) | Hak akses pengguna |
+
+Role pengguna secara default adalah `user`.
+
+Password disimpan menggunakan fungsi `password_hash()` agar tidak tersimpan sebagai teks biasa.
+
+## 17. Fitur dan Daftar Route
+
+| Route | Fungsi |
+|---|---|
+| `/auth/register` | Registrasi pengguna |
+| `/auth/login` | Login pengguna |
+| `/auth/logout` | Logout pengguna |
+| `/dashboard/index` | Halaman dashboard |
+| `/admin/kelola` | Halaman khusus admin |
+| `/barang/list` | Daftar barang |
+| `/barang/tambah` | Tambah barang |
+| `/barang/ubah` | Ubah barang |
+| `/barang/hapus` | Hapus barang |
+
+## 18. Dokumentasi Screenshot Praktikum 11
+
+Screenshot hasil praktikum disimpan di folder `screenshot`.
+
+### A. Registrasi dan Password
+
+![Registrasi Berhasil](screenshot/registerberhasil.png)
+
+![Password Hash](screenshot/passwordhash.png)
+
+### B. Pengujian Menu
+
+![Menu Saat Belum Login](screenshot/praktikum11menulogin.png)
+
+![Menu Saat Sudah Login](screenshot/praktikum11menulogout.png)
+
+### C. Pengujian Hak Akses
+
+![Pengujian Role User 403](screenshot/roleuser403.png)
+
+## 19. Pengujian Aplikasi
+
+Pengujian dilakukan untuk memastikan fitur autentikasi dan manajemen sesi berjalan dengan baik.
+
+| No. | Pengujian | Hasil |
+|---|---|---|
+| 1 | Membuka halaman registrasi | Berhasil |
+| 2 | Registrasi menggunakan email yang sudah terdaftar | Menampilkan pesan kesalahan |
+| 3 | Registrasi akun baru | Berhasil |
+| 4 | Password tersimpan dalam bentuk hash | Berhasil |
+| 5 | Login menggunakan akun terdaftar | Berhasil |
+| 6 | Menampilkan dashboard setelah login | Berhasil |
+| 7 | Logout pengguna | Berhasil |
+| 8 | Mengakses dashboard tanpa login | Dialihkan ke halaman login |
+| 9 | User mengakses halaman admin | Ditolak dengan pesan 403 |
+| 10 | Menu berubah sesuai status login | Berhasil |
+
+## 20. Akun Pengujian
+
+Akun yang digunakan untuk pengujian registrasi dan login:
+
+| Keterangan | Data |
+|---|---|
+| Nama | Nadya |
+| Email | nadya_praktikum11@gmail.com |
+| Role | user |
+
+Password tidak dicantumkan dalam README untuk menjaga keamanan akun.
+
+## 21. Kendala dan Solusi
+
+**1. Email sudah terdaftar**
+
+Kendala terjadi ketika pengguna mencoba melakukan registrasi menggunakan email yang sudah tersimpan di database.
+
+Solusi: Sistem melakukan pengecekan email terlebih dahulu sebelum menyimpan data pengguna baru.
+
+**2. Pengguna biasa tidak dapat membuka halaman admin**
+
+Ketika pengguna dengan role `user` mencoba membuka halaman admin, sistem menampilkan pesan 403.
+
+Solusi: Sistem melakukan pemeriksaan role pengguna menggunakan method `requireRole()` sehingga halaman admin hanya dapat diakses oleh pengguna dengan role admin.
+
+## 22. Pertanyaan Pemahaman
+
+### 1. Apa perbedaan authentication dan authorization?
+
+Authentication adalah proses memeriksa identitas pengguna, sedangkan authorization adalah proses menentukan hak akses pengguna.
+
+### 2. Mengapa password tidak boleh disimpan dalam bentuk teks biasa?
+
+Karena password dapat diketahui secara langsung apabila database mengalami kebocoran.
+
+### 3. Apa fungsi `password_hash()` dan `password_verify()`?
+
+`password_hash()` digunakan untuk mengubah password menjadi hash, sedangkan `password_verify()` digunakan untuk memeriksa kecocokan password dengan hash yang tersimpan.
+
+### 4. Apa fungsi `session_start()`?
+
+`session_start()` digunakan untuk memulai atau melanjutkan sesi pengguna pada aplikasi PHP.
+
+### 5. Mengapa `session_regenerate_id(true)` digunakan setelah login?
+
+Untuk membuat ID sesi baru setelah login sehingga membantu mencegah serangan session fixation.
+
+### 6. Data apa saja yang sebaiknya disimpan dalam session?
+
+Data seperti id, nama, email, dan role pengguna.
+
+### 7. Mengapa dashboard harus diperiksa dari sisi server?
+
+Agar pengguna yang belum login tidak dapat mengakses dashboard hanya dengan mengetik URL secara langsung.
+
+### 8. Mengapa menyembunyikan menu saja tidak cukup untuk membatasi akses?
+
+Karena pengguna masih dapat membuka URL secara langsung. Oleh karena itu, pemeriksaan hak akses harus dilakukan di sisi server.
+
+### 9. Mengapa pengguna tidak boleh memilih role admin saat registrasi?
+
+Agar pengguna umum tidak dapat memberikan hak akses administrator kepada dirinya sendiri.
+
+### 10. Jelaskan alur login sampai masuk dashboard.
+
+Pengguna memasukkan email dan password. Sistem memeriksa data pengguna di database. Jika password sesuai, sistem membuat session dan mengarahkan pengguna ke halaman dashboard.
+
+## 23. Kesimpulan
+
+Melalui Praktikum 11, saya mempelajari penerapan autentikasi dan manajemen sesi menggunakan PHP. Saya berhasil menambahkan fitur registrasi, login, logout, dashboard, serta pembatasan hak akses berdasarkan role pengguna.
+
+Dengan praktikum ini, saya memahami penggunaan session untuk mengelola status login serta penerapan pembatasan akses antara user dan admin.
