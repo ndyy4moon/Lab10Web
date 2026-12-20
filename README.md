@@ -456,3 +456,291 @@ Pengguna memasukkan email dan password. Sistem memeriksa data pengguna di databa
 Melalui Praktikum 11, saya mempelajari penerapan autentikasi dan manajemen sesi menggunakan PHP. Saya berhasil menambahkan fitur registrasi, login, logout, dashboard, serta pembatasan hak akses berdasarkan role pengguna.
 
 Dengan praktikum ini, saya memahami penggunaan session untuk mengelola status login serta penerapan pembatasan akses antara user dan admin.
+
+
+---
+
+# Praktikum 12 -- Integrasi API dan Web Dinamis
+
+## Deskripsi Praktikum
+
+Pada Praktikum 12 ini dilakukan pengembangan aplikasi web dengan mengintegrasikan API dan Fetch API menggunakan PHP, JavaScript, dan MySQL. Praktikum ini bertujuan untuk memahami proses komunikasi antara frontend dan backend melalui HTTP request dan response menggunakan format JSON.
+
+Implementasi dilakukan dengan membuat endpoint API menggunakan method GET, POST, PUT, dan DELETE. Selain itu, dilakukan penerapan validasi data pada sisi server, autentikasi pengguna menggunakan session, serta penggunaan prepared statement untuk pengelolaan data pada database.
+
+Pada praktikum ini juga dilakukan pengujian request dan response melalui Developer Tools pada bagian Network. Pengembangan dilakukan dengan tetap mempertahankan fitur CRUD dari Praktikum 10 dan autentikasi dari Praktikum 11.
+
+## 1. Tujuan Praktikum
+
+1. Memahami konsep API dan REST API.
+2. Membuat endpoint untuk mengambil dan mengelola data.
+3. Menggunakan Fetch API untuk komunikasi frontend dan backend.
+4. Mengirim dan menerima data menggunakan format JSON.
+5. Menerapkan validasi data pada sisi server.
+6. Mengintegrasikan API dengan database MySQL.
+7. Memahami penggunaan HTTP method GET, POST, PUT, dan DELETE.
+8. Mempertahankan fitur CRUD dan autentikasi dari Praktikum 10 dan 11.
+
+## 2. Dasar Teori
+
+### 2.1 API
+
+API (Application Programming Interface) merupakan penghubung yang memungkinkan dua aplikasi atau sistem saling berkomunikasi dan bertukar data.
+
+### 2.2 REST API
+
+REST API merupakan salah satu jenis API yang menggunakan prinsip REST dan protokol HTTP untuk melakukan komunikasi antara client dan server.
+
+### 2.3 HTTP Method
+
+HTTP method yang digunakan dalam praktikum ini:
+
+- **GET:** Mengambil data.
+- **POST:** Menambahkan data baru.
+- **PUT:** Memperbarui data.
+- **PATCH:** Memperbarui sebagian data.
+- **DELETE:** Menghapus data.
+
+### 2.4 JSON
+
+JSON (JavaScript Object Notation) merupakan format pertukaran data yang ringan dan mudah dibaca. JSON digunakan untuk mengirim data dari frontend ke backend maupun sebaliknya.
+
+### 2.5 Fetch API
+
+Fetch API digunakan untuk melakukan request HTTP dari JavaScript ke server sehingga halaman web dapat mengambil atau mengirim data tanpa harus melakukan reload halaman.
+
+## 3. Implementasi Praktikum
+
+### 3.1 Membuat Endpoint GET
+
+Endpoint dibuat pada file `api/barang.php` untuk mengambil seluruh data barang dari tabel `data_barang`.
+
+Data diambil menggunakan method `getAllBarang()` pada class `Database`, kemudian dikirimkan dalam format JSON.
+
+**Hasil endpoint GET:**
+
+![Endpoint GET JSON](screenshot/endpointgetjson.png)
+
+### 3.2 Mengambil Data Menggunakan Fetch
+
+Pada file `assets/js/barang-api.js`, dibuat fungsi `loadBarang()` untuk mengambil data barang menggunakan Fetch API.
+
+Data yang diterima ditampilkan pada halaman frontend tanpa melakukan reload halaman.
+
+Pada proses ini juga diterapkan tiga kondisi tampilan, yaitu:
+
+- Loading state untuk menampilkan proses pengambilan data.
+- Empty state ketika belum ada data barang.
+- Error state ketika terjadi kegagalan mengambil data.
+
+![Fetch GET Barang](screenshot/fetchgetbarang.png)
+
+### 3.3 Menambahkan Data Menggunakan POST
+
+Method POST digunakan untuk menambahkan data barang baru ke database.
+
+Data dikirim menggunakan format JSON. Setelah berhasil disimpan, halaman menampilkan pesan berhasil dan daftar barang diperbarui menggunakan Fetch tanpa reload halaman.
+
+![Fetch POST Barang 1](screenshot/fetchpostbarang1.png)
+
+![Fetch POST Barang 2](screenshot/fetchpostbarang2.png)
+
+### 3.4 Validasi Data
+
+Validasi dilakukan pada sisi frontend dan backend untuk memastikan data yang dikirim sesuai dengan ketentuan.
+
+Validasi mencakup nama barang, kategori, harga jual, harga beli, dan stok. Data yang tidak sesuai akan ditolak oleh server.
+
+![Validasi Input Browser](screenshot/validasiinputbrowser.png)
+
+![Validasi POST API](screenshot/validasipostapi.png)
+
+### 3.5 Autentikasi pada Endpoint POST
+
+Endpoint POST dibatasi hanya untuk pengguna yang sudah login. Pemeriksaan dilakukan menggunakan session PHP.
+
+Apabila pengguna belum login, server mengembalikan status HTTP 401 dengan pesan bahwa pengguna harus login terlebih dahulu.
+
+![POST Tanpa Login](screenshot/posttanpalogin.png)
+
+### 3.6 Implementasi PUT
+
+Method PUT digunakan untuk memperbarui data barang berdasarkan `id_barang`.
+
+Sebelum proses update dilakukan, server memeriksa ID dan melakukan validasi data. Proses pembaruan menggunakan method `updateBarang()` pada class `Database` dengan prepared statement.
+
+![Pengujian PUT](screenshot/pengujianput.png)
+
+![Network PUT](screenshot/networkput.png)
+
+### 3.7 Implementasi DELETE
+
+Method DELETE digunakan untuk menghapus data barang berdasarkan `id_barang`.
+
+Server memeriksa ID barang terlebih dahulu. Jika data ditemukan, proses penghapusan dilakukan menggunakan method `deleteBarang()` pada class `Database` dengan prepared statement.
+
+![Pengujian DELETE](screenshot/pengujiandelete.png)
+
+![Network DELETE](screenshot/networkdelete.png)
+
+![Database DELETE](screenshot/databasedelete.png)
+
+### 3.8 Penggunaan Prepared Statement
+
+Operasi database menggunakan prepared statement untuk membantu mencegah SQL Injection.
+
+Method database yang menggunakan prepared statement antara lain:
+
+- `getBarangById()`
+- `insertBarang()`
+- `updateBarang()`
+- `deleteBarang()`
+
+Proses pengiriman parameter dilakukan menggunakan `bind_param()`.
+
+### 3.9 Pengujian Network
+
+Pengujian dilakukan melalui Developer Tools pada browser, khususnya tab Network. Pengujian digunakan untuk melihat request, HTTP method, status code, dan response JSON dari server.
+
+**Network GET**
+
+![Network GET](screenshot/networkget.png)
+
+**Response JSON**
+
+![Response JSON](screenshot/responsejson.png)
+
+![Response JSON 2](screenshot/responsejson2.png)
+
+**Network POST**
+
+![Network POST](screenshot/networkpost.png)
+
+**Response POST**
+
+![Response POST](screenshot/responsepost.png)
+
+**Pengujian HTTP 405**
+
+![Pengujian HTTP 405](screenshot/pengujianhttp405.png)
+
+## 4. Struktur File
+
+File dan folder utama yang digunakan dalam Praktikum 12:
+
+```text
+Lab10_php_oop/
+│
+├── api/
+│   └── barang.php
+│
+├── assets/
+│   └── js/
+│       └── barang-api.js
+│
+├── class/
+│   └── Database.php
+│
+├── module/
+│   └── barang/
+│       └── api-demo.php
+│
+├── screenshot/
+│
+├── config.php
+├── index.php
+└── README.md
+```
+
+File Praktikum 10 dan Praktikum 11 tetap dipertahankan.
+
+## 5. Hasil Pengujian
+
+Berdasarkan implementasi dan pengujian yang telah dilakukan, diperoleh hasil sebagai berikut:
+
+| No. | Pengujian | Hasil |
+|---|---|---|
+| 1 | Endpoint GET | Berhasil |
+| 2 | Fetch GET | Berhasil |
+| 3 | POST menambahkan barang | Berhasil |
+| 4 | POST tanpa login | Ditolak |
+| 5 | Validasi input | Berhasil |
+| 6 | PUT memperbarui barang | Berhasil |
+| 7 | DELETE menghapus barang | Berhasil |
+| 8 | Network GET | Berhasil |
+| 9 | Network POST | Berhasil |
+| 10 | Network PUT | Berhasil |
+| 11 | Network DELETE | Berhasil |
+| 12 | CRUD Praktikum 10 | Berhasil |
+| 13 | Autentikasi Praktikum 11 | Berhasil |
+
+## 6. Keamanan API
+
+Beberapa penerapan keamanan yang digunakan dalam praktikum ini:
+
+1. Melakukan validasi data pada sisi server.
+2. Membatasi penggunaan POST, PUT, dan DELETE untuk pengguna yang sudah login.
+3. Menggunakan prepared statement pada operasi database.
+4. Menggunakan HTTP status code untuk menunjukkan hasil request.
+5. Mempertimbangkan perlindungan CSRF pada API yang menggunakan session cookie.
+
+**Catatan:** Perlindungan CSRF menggunakan token belum diterapkan dan diverifikasi dalam praktikum ini. Penerapan token CSRF masih diperlukan untuk meningkatkan keamanan request yang mengubah data.
+
+## 7. Kesimpulan
+
+Pada Praktikum 12 ini, saya telah mempelajari dan menerapkan integrasi API dengan web dinamis menggunakan PHP, MySQL, JavaScript, dan Fetch API.
+
+Saya berhasil membuat endpoint GET dan POST serta mengembangkan method PUT dan DELETE untuk mengelola data barang. Data dikirim dan diterima menggunakan format JSON, kemudian diproses melalui backend dan database.
+
+Selain itu, dilakukan validasi data, pembatasan akses berdasarkan session login, penggunaan prepared statement, serta pengujian request dan response melalui Network tab pada browser.
+
+Fitur CRUD dan autentikasi dari Praktikum 10 dan 11 juga tetap dapat digunakan setelah integrasi API dilakukan.
+
+## 8. Pertanyaan Pemahaman
+
+### 1. Apa perbedaan API dan REST API?
+
+API (Application Programming Interface) adalah penghubung yang memungkinkan dua aplikasi atau sistem saling berkomunikasi dan bertukar data. REST API merupakan salah satu jenis API yang menggunakan prinsip REST (Representational State Transfer), biasanya melalui protokol HTTP dengan method seperti GET, POST, PUT, dan DELETE.
+
+### 2. Apa fungsi endpoint?
+
+Endpoint adalah alamat atau URL yang digunakan untuk mengakses fungsi atau sumber data tertentu pada API. Contohnya, `api/barang.php` digunakan untuk mengakses data barang pada aplikasi.
+
+### 3. Jelaskan perbedaan GET, POST, PUT/PATCH, dan DELETE.
+
+- GET digunakan untuk mengambil atau membaca data.
+- POST digunakan untuk menambahkan data baru.
+- PUT digunakan untuk memperbarui seluruh data atau representasi sumber daya.
+- PATCH digunakan untuk memperbarui sebagian data.
+- DELETE digunakan untuk menghapus data.
+
+### 4. Mengapa API sering menggunakan JSON?
+
+JSON sering digunakan karena formatnya sederhana, mudah dibaca manusia, ringan, dan dapat diproses oleh berbagai bahasa pemrograman. JSON juga cocok digunakan untuk pertukaran data antara frontend dan backend.
+
+### 5. Apa perbedaan request body JSON dengan form-urlencoded?
+
+Request body JSON mengirimkan data dalam format JSON dengan struktur pasangan key dan value. Sementara itu, form-urlencoded mengirimkan data dalam format teks dengan pasangan key dan value yang dipisahkan menggunakan tanda `&`. JSON biasanya menggunakan header `Content-Type: application/json`, sedangkan form-urlencoded menggunakan `application/x-www-form-urlencoded`.
+
+### 6. Mengapa response.ok perlu diperiksa sebelum memproses Fetch?
+
+Karena Fetch tidak otomatis menganggap status HTTP seperti 400 atau 500 sebagai error. Properti `response.ok` digunakan untuk memeriksa apakah respons memiliki status berhasil, yaitu pada rentang 200–299. Dengan begitu, aplikasi dapat menangani respons gagal sebelum memproses datanya.
+
+### 7. Apa fungsi JSON.stringify() dan response.json()?
+
+`JSON.stringify()` digunakan untuk mengubah objek JavaScript menjadi teks JSON agar dapat dikirim ke server. Sementara itu, `response.json()` digunakan untuk membaca dan mengubah respons JSON dari server menjadi objek JavaScript sehingga dapat diproses oleh frontend.
+
+### 8. Mengapa POST harus divalidasi di server?
+
+POST harus divalidasi di server karena validasi pada frontend dapat dilewati atau dimanipulasi oleh pengguna. Validasi server memastikan data yang masuk sesuai dengan aturan aplikasi, sehingga dapat mengurangi kesalahan input dan mencegah data yang tidak valid tersimpan ke database.
+
+### 9. Mengapa API berbasis session cookie perlu mempertimbangkan CSRF?
+
+Karena browser dapat mengirimkan session cookie secara otomatis ketika pengguna mengakses suatu aplikasi. Hal ini dapat dimanfaatkan oleh pihak lain untuk mengirimkan request tanpa sepengetahuan pengguna. Oleh karena itu, API perlu menerapkan perlindungan CSRF, misalnya menggunakan token CSRF, pemeriksaan Origin, dan pengaturan cookie yang sesuai.
+
+### 10. Apa perbedaan status 401, 403, 404, dan 500?
+
+- **401 Unauthorized:** Pengguna belum terautentikasi atau belum login.
+- **403 Forbidden:** Pengguna sudah terautentikasi, tetapi tidak memiliki izin untuk mengakses sumber daya.
+- **404 Not Found:** Data atau halaman yang diminta tidak ditemukan.
+- **500 Internal Server Error:** Terjadi kesalahan pada sisi server ketika memproses request.
