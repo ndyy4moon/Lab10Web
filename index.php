@@ -25,6 +25,8 @@ $routes = [
 
     // Barang
     "barang/list" => __DIR__ . "/module/barang/list.php",
+    "barang/pagination" => __DIR__ . "/module/barang/pagination.php",
+    "barang/api-demo" => __DIR__ . "/module/barang/api-demo.php",
     "barang/tambah" => __DIR__ . "/module/barang/tambah.php",
     "barang/ubah" => __DIR__ . "/module/barang/ubah.php",
     "barang/hapus" => __DIR__ . "/module/barang/hapus.php",

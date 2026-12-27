@@ -133,6 +133,49 @@ class Database
 
         return $stmt->execute();
     }
+    // Method Praktikum 13: Menghitung jumlah barang berdasarkan pencarian
+public function countBarang($keyword = '')
+{
+    $keyword = "%{$keyword}%";
+
+    $stmt = $this->conn->prepare(
+        "SELECT COUNT(*) AS total
+         FROM data_barang
+         WHERE nama LIKE ? OR kategori LIKE ?"
+    );
+
+    $stmt->bind_param("ss", $keyword, $keyword);
+    $stmt->execute();
+
+    $result = $stmt->get_result()->fetch_assoc();
+
+    return (int) $result['total'];
+}
+
+// Method Praktikum 13: Mengambil barang dengan pagination
+public function getBarangPagination($keyword, $limit, $offset)
+{
+    $keyword = "%{$keyword}%";
+
+    $stmt = $this->conn->prepare(
+        "SELECT * FROM data_barang
+         WHERE nama LIKE ? OR kategori LIKE ?
+         ORDER BY id_barang DESC
+         LIMIT ? OFFSET ?"
+    );
+
+    $stmt->bind_param(
+        "ssii",
+        $keyword,
+        $keyword,
+        $limit,
+        $offset
+    );
+
+    $stmt->execute();
+
+    return $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
+}
 
     public function close()
     {

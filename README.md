@@ -744,3 +744,466 @@ Karena browser dapat mengirimkan session cookie secara otomatis ketika pengguna 
 - **403 Forbidden:** Pengguna sudah terautentikasi, tetapi tidak memiliki izin untuk mengakses sumber daya.
 - **404 Not Found:** Data atau halaman yang diminta tidak ditemukan.
 - **500 Internal Server Error:** Terjadi kesalahan pada sisi server ketika memproses request.
+
+---
+
+# Praktikum 13 -- Testing, Debugging, Evaluasi Performa dan Usability
+
+## 1. Deskripsi Praktikum
+
+Praktikum 13 membahas pengujian kualitas aplikasi web yang telah dikembangkan pada praktikum sebelumnya. Pengujian dilakukan untuk memastikan fitur aplikasi berjalan dengan baik, menemukan kesalahan, memeriksa performa, serta mengevaluasi kemudahan penggunaan aplikasi.
+
+Pada praktikum ini dilakukan beberapa kegiatan, yaitu pengujian fungsional, debugging menggunakan Chrome Developer Tools, audit performa, usability testing, serta pengembangan fitur tambahan Pagination dan pencarian data menggunakan AJAX dengan Fetch API.
+
+Pengembangan dilakukan pada project Lab10Web yang sudah ada, dengan database `latihan1` dan tabel `data_barang`.
+
+## 2. Tujuan Praktikum
+
+1. Memahami proses pengujian aplikasi web.
+2. Membuat dan menjalankan test case.
+3. Menguji fitur autentikasi dan pengelolaan data.
+4. Melakukan debugging menggunakan Developer Tools.
+5. Memeriksa request dan response pada aplikasi.
+6. Melakukan audit performa halaman.
+7. Melakukan usability testing kepada pengguna.
+8. Mengembangkan fitur Pagination.
+9. Mengimplementasikan pencarian data menggunakan Fetch API.
+10. Menangani kondisi data kosong dan request gagal.
+
+## 3. Perangkat dan Lingkungan Pengujian
+
+### A. Perangkat yang Digunakan
+
+| Perangkat | Keterangan |
+|---|---|
+| Sistem Operasi | Windows 11 |
+| Web Server | Apache |
+| Database Server | MySQL/MariaDB |
+| Bahasa Pemrograman | PHP |
+| Frontend | HTML, CSS, JavaScript |
+| Editor Kode | Visual Studio Code |
+| Local Server | XAMPP |
+| Browser | Google Chrome |
+| Developer Tools | Chrome DevTools |
+
+### B. Konfigurasi Database
+
+| Keterangan | Nilai |
+|---|---|
+| Nama Database | latihan1 |
+| Nama Tabel | data_barang |
+| Database Management | MySQL/MariaDB |
+| Koneksi | MySQLi |
+
+Database digunakan untuk menyimpan dan mengambil data barang yang ditampilkan pada aplikasi.
+
+![Database](screenshot13/database.png)
+
+### C. Alamat Pengujian
+
+Halaman utama aplikasi:
+
+`http://localhost/lab10_php_oop/`
+
+Halaman Pagination:
+
+`http://localhost/lab10_php_oop/barang/pagination`
+
+Endpoint API Pagination:
+
+`http://localhost/lab10_php_oop/api/barang-list.php`
+
+## 4. Pengujian Fungsional
+
+Pengujian fungsional dilakukan untuk memastikan setiap fitur aplikasi dapat berjalan sesuai dengan fungsi yang diharapkan.
+
+### A. Skenario Pengujian
+
+| No. | Fitur yang Diuji | Hasil yang Diharapkan |
+|---|---|---|
+| 1 | Login valid | Pengguna berhasil masuk |
+| 2 | Login tidak valid | Sistem menolak login |
+| 3 | Logout | Pengguna berhasil keluar |
+| 4 | Akses tanpa sesi | Sistem menolak akses |
+| 5 | Menambahkan barang | Data barang berhasil ditambahkan |
+| 6 | Mengubah barang | Data barang berhasil diperbarui |
+| 7 | Menghapus barang | Data barang berhasil dihapus |
+| 8 | Validasi form | Input tidak valid ditolak |
+| 9 | API valid | API memberikan respons JSON |
+| 10 | API tidak valid | API memberikan respons kesalahan |
+
+### B. Hasil Pengujian
+
+Pengujian dilakukan dengan menjalankan fitur aplikasi secara langsung melalui browser.
+
+![Login Valid](screenshot13/loginvalid.png)
+
+![Login Tidak Valid](screenshot13/logintidakvalid.png)
+
+![Logout](screenshot13/logout.png)
+
+![Akses Tanpa Sesi](screenshot13/aksestanpasesi.png)
+
+![Create Barang](screenshot13/createbarang.png)
+
+![Update Barang](screenshot13/updatebarang.png)
+
+![Delete Barang](screenshot13/deletebarang.png)
+
+![Validasi Form](screenshot13/validasiform.png)
+
+## 5. Debugging Menggunakan Chrome Developer Tools
+
+Debugging merupakan proses mencari dan memperbaiki kesalahan pada aplikasi. Pada praktikum ini, debugging dilakukan menggunakan Chrome Developer Tools.
+
+Beberapa bagian yang digunakan:
+
+| Bagian | Fungsi |
+|---|---|
+| Console | Memeriksa pesan error JavaScript |
+| Network | Memeriksa request dan response |
+| Payload | Melihat data yang dikirim ke server |
+| Response | Melihat data yang dikembalikan server |
+| Developer Tools | Membantu menganalisis masalah aplikasi |
+
+### A. Developer Tools
+
+Developer Tools digunakan untuk memeriksa kondisi aplikasi ketika dijalankan melalui browser.
+
+![Developer Tools](screenshot13/developertools.png)
+
+### B. Console
+
+Console digunakan untuk melihat pesan error dan informasi yang dihasilkan oleh JavaScript.
+
+![Debug Console](screenshot13/debugconsole.png)
+
+### C. Network
+
+Network digunakan untuk memeriksa komunikasi antara browser dan server.
+
+![Debug Network API](screenshot13/debugnetworkAPI.png)
+
+### D. Payload
+
+Payload digunakan untuk melihat data yang dikirim oleh browser melalui request.
+
+![Debug Payload](screenshot13/debugpayload.png)
+
+### E. Response
+
+Response digunakan untuk memeriksa hasil yang dikirimkan server setelah menerima request.
+
+![Debug Response](screenshot13/debugresponse.png)
+
+## 6. Audit Performa
+
+Audit performa dilakukan untuk mengetahui kondisi dan kecepatan pemuatan halaman aplikasi.
+
+Pengujian dilakukan pada dua halaman, yaitu halaman daftar barang dan halaman login.
+
+### A. Audit Performa Halaman Barang
+
+Pemeriksaan dilakukan untuk mengetahui performa halaman daftar barang ketika diakses melalui browser.
+
+![Audit Performa Barang](screenshot13/auditperformabarang.png)
+
+### B. Audit Performa Halaman Login
+
+Pemeriksaan juga dilakukan pada halaman login untuk melihat performa halaman tersebut.
+
+![Audit Performa Login](screenshot13/auditperformalogin.png)
+
+### C. Evaluasi
+
+Hasil audit digunakan sebagai bahan evaluasi untuk mengetahui bagian aplikasi yang dapat ditingkatkan. Pemeriksaan performa membantu mengetahui proses pemuatan halaman dan aktivitas resource yang digunakan aplikasi.
+
+## 7. Usability Testing
+
+Usability testing dilakukan untuk mengetahui kemudahan penggunaan aplikasi berdasarkan pengalaman pengguna secara langsung.
+
+### A. Responden
+
+Pengujian dilakukan kepada tiga responden.
+
+### B. Pertanyaan Kuesioner
+
+Penilaian menggunakan skala 1 sampai 5 dengan enam pernyataan berikut:
+
+1. Saya dapat memahami struktur navigasi aplikasi.
+2. Label menu dan tombol mudah dipahami.
+3. Formulir mudah diisi dan memberikan umpan balik yang jelas.
+4. Saya dapat menyelesaikan tugas tanpa banyak bantuan.
+5. Tampilan aplikasi konsisten pada halaman yang saya gunakan.
+6. Saya merasa nyaman menggunakan aplikasi ini.
+
+Keterangan skala penilaian:
+
+| Skor | Keterangan |
+|---|---|
+| 1 | Sangat Tidak Setuju |
+| 2 | Tidak Setuju |
+| 3 | Netral |
+| 4 | Setuju |
+| 5 | Sangat Setuju |
+
+### C. Hasil Kuesioner
+
+| Responden | Total Skor |
+|---|---:|
+| Responden 1 | 24 |
+| Responden 2 | 25 |
+| Responden 3 | 24 |
+| **Jumlah** | **73** |
+
+### D. Perhitungan Nilai Rata-Rata
+
+Jumlah seluruh jawaban:
+
+`3 responden x 6 pernyataan = 18 jawaban`
+
+Perhitungan:
+
+`73 / 18 = 4,06`
+
+Berdasarkan hasil tersebut, diperoleh nilai rata-rata sebesar **4,06 dari skala 5**.
+
+### E. Evaluasi
+
+Hasil kuesioner menunjukkan bahwa aplikasi memperoleh penilaian yang cukup baik dari ketiga responden. Penilaian tersebut dapat digunakan sebagai bahan evaluasi untuk meningkatkan kemudahan navigasi, penggunaan formulir, dan kenyamanan pengguna.
+
+Hasil ini merupakan evaluasi sederhana berdasarkan tiga responden dan tidak mewakili seluruh populasi pengguna.
+
+## 8. Implementasi Pagination dan Pencarian AJAX
+
+### A. Deskripsi
+
+Pada materi tambahan dilakukan pengembangan fitur Pagination dan pencarian data berbasis AJAX menggunakan Fetch API.
+
+Pagination digunakan untuk membagi data barang menjadi beberapa halaman. AJAX memungkinkan browser mengambil data dari server tanpa harus memuat ulang seluruh halaman.
+
+### B. Tujuan Pengembangan
+
+1. Memahami penggunaan Pagination pada aplikasi web.
+2. Menggunakan LIMIT dan OFFSET pada query database.
+3. Mengambil data melalui Fetch API.
+4. Menampilkan data tanpa reload halaman.
+5. Menggabungkan fitur pencarian dan Pagination.
+6. Menangani data kosong dan request gagal.
+
+### C. Struktur File Tambahan
+
+File yang digunakan dalam pengembangan fitur ini:
+
+| File | Fungsi |
+|---|---|
+| `api/barang-list.php` | Endpoint untuk mengambil data barang dalam format JSON |
+| `assets/js/barang-list.js` | Mengatur pencarian dan Pagination menggunakan Fetch API |
+| `module/barang/pagination.php` | Menampilkan halaman Pagination |
+| `class/Database.php` | Mengelola query dan pengambilan data dari database |
+| `index.php` | Mengatur routing halaman Pagination |
+
+### D. Cara Kerja Pagination
+
+Pagination membatasi jumlah data yang ditampilkan dalam satu halaman.
+
+Pada praktikum ini, jumlah data yang ditampilkan adalah 5 barang per halaman.
+
+Rumus OFFSET:
+
+`OFFSET = (halaman - 1) x jumlah data per halaman`
+
+Contoh:
+
+Halaman 1:
+
+`OFFSET = (1 - 1) x 5 = 0`
+
+Halaman 2:
+
+`OFFSET = (2 - 1) x 5 = 5`
+
+Dengan demikian, data barang ditampilkan secara bertahap sesuai nomor halaman.
+
+### E. Cara Kerja AJAX
+
+1. Pengguna membuka halaman Pagination.
+2. JavaScript mengirim request ke endpoint API.
+3. Server menerima parameter halaman dan kata kunci pencarian.
+4. Server mengambil data dari database.
+5. Server mengirimkan hasil dalam format JSON.
+6. JavaScript menerima response dari server.
+7. Daftar barang dan navigasi halaman diperbarui tanpa reload penuh.
+
+### F. Fitur yang Dikembangkan
+
+- Menampilkan maksimal 5 barang dalam satu halaman.
+- Navigasi halaman berikutnya dan sebelumnya.
+- Pencarian barang berdasarkan kata kunci.
+- Mengambil data menggunakan Fetch API.
+- Menggunakan debounce pada pencarian.
+- Mengembalikan halaman ke halaman pertama ketika kata kunci berubah.
+- Menampilkan pesan ketika data tidak ditemukan.
+- Menangani request yang gagal.
+
+### G. Pengujian Pagination
+
+Pengujian dilakukan dengan membuka halaman Pagination dan mencoba berpindah halaman.
+
+![Pagination Halaman 1](screenshot13/paginationhalaman1.png)
+
+![Pagination Halaman 2](screenshot13/paginationhalaman2.png)
+
+### H. Pengujian Pencarian
+
+Pencarian dilakukan dengan memasukkan kata kunci barang pada kolom pencarian.
+
+![Pencarian Berhasil](screenshot13/pencarianberhasil.png)
+
+![Pencarian Kosong](screenshot13/pencariankosong.png)
+
+![Input Pencarian Kosong](screenshot13/inputpencariankosong.png)
+
+![Pencarian dari Halaman Akhir](screenshot13/pencariandarihalamanakhir.png)
+
+### I. Pengujian Network AJAX
+
+Pengujian Network dilakukan untuk memeriksa request yang dikirim oleh Fetch API dan response yang diterima dari server.
+
+![Network AJAX](screenshot13/networkajax.png)
+
+![Request Gagal](screenshot13/requestgagal.png)
+
+## 9. Pengujian API
+
+Pengujian API dilakukan untuk memastikan endpoint dapat memberikan respons sesuai dengan kondisi request.
+
+### A. API Valid
+
+Pengujian dilakukan dengan mengirim request yang sesuai sehingga endpoint memberikan respons yang diharapkan.
+
+![API Valid](screenshot13/APIvalid.png)
+
+### B. API Tidak Valid
+
+Pengujian dilakukan untuk mengetahui respons ketika request tidak sesuai atau tidak dapat diproses.
+
+![API Invalid](screenshot13/APIinvalid.png)
+
+## 10. Analisis dan Rekomendasi
+
+Berdasarkan pengujian aplikasi, terdapat beberapa hal yang perlu diperhatikan dalam pengembangan selanjutnya.
+
+| No. | Aspek | Evaluasi | Rekomendasi |
+|---|---|---|---|
+| 1 | Autentikasi | Akses pengguna perlu diperiksa melalui sesi login | Mempertahankan pemeriksaan autentikasi |
+| 2 | Validasi | Input perlu diperiksa sebelum diproses | Mempertahankan validasi pada sisi server |
+| 3 | API | Request dan response perlu diperiksa | Mempertahankan format JSON dan penanganan error |
+| 4 | Pagination | Data ditampilkan secara bertahap | Menyesuaikan jumlah data sesuai kebutuhan |
+| 5 | Pencarian | Pencarian dilakukan tanpa reload halaman | Mempertahankan penggunaan Fetch API dan debounce |
+| 6 | Usability | Kemudahan penggunaan perlu dievaluasi | Meningkatkan navigasi dan kejelasan informasi |
+
+## 11. Struktur Folder Dokumentasi Screenshot
+
+Seluruh dokumentasi screenshot Praktikum 13 disimpan di dalam folder `screenshot13` yang berada di dalam folder `Lab10_php_oop`.
+
+```text
+Lab10_php_oop/
+├── screenshot13/
+│   ├── aksestanpasesi.png
+│   ├── APIinvalid.png
+│   ├── APIvalid.png
+│   ├── auditperformabarang.png
+│   ├── auditperformalogin.png
+│   ├── createbarang.png
+│   ├── database.png
+│   ├── debugconsole.png
+│   ├── debugnetworkAPI.png
+│   ├── debugpayload.png
+│   ├── debugresponse.png
+│   ├── deletebarang.png
+│   ├── developertools.png
+│   ├── inputpencariankosong.png
+│   ├── logintidakvalid.png
+│   ├── loginvalid.png
+│   ├── logout.png
+│   ├── networkajax.png
+│   ├── paginationhalaman1.png
+│   ├── paginationhalaman2.png
+│   ├── pencarianberhasil.png
+│   ├── pencariandarihalamanakhir.png
+│   ├── pencariankosong.png
+│   ├── requestgagal.png
+│   ├── updatebarang.png
+│   └── validasiform.png
+
+## 12. Kendala dan Solusi
+
+Selama pengerjaan Praktikum 13, terdapat beberapa kendala yang ditemukan, baik ketika melakukan pengujian aplikasi maupun saat mengembangkan fitur Pagination dan pencarian AJAX.
+
+### A. Kendala Pengujian API
+
+Ketika melakukan pengujian API, diperlukan pemeriksaan terhadap request dan response untuk mengetahui apakah data berhasil diproses oleh server.
+
+**Solusi:** Menggunakan tab Network pada Chrome Developer Tools untuk memeriksa status request, payload, dan response yang diterima.
+
+### B. Kendala Pencarian dan Pagination
+
+Pengujian pencarian perlu memperhatikan kondisi halaman yang sedang aktif. Ketika pengguna melakukan pencarian dari halaman terakhir, hasil pencarian perlu ditampilkan mulai dari halaman pertama.
+
+**Solusi:** Mengatur ulang nomor halaman menjadi halaman pertama setiap kali kata kunci pencarian berubah.
+
+### C. Kendala Request Gagal
+
+Request AJAX dapat mengalami kegagalan ketika endpoint tidak dapat diakses atau server tidak memberikan respons sesuai harapan.
+
+**Solusi:** Melakukan pemeriksaan melalui Network dan menyediakan penanganan error agar pengguna mendapatkan informasi ketika request gagal.
+
+## 13. Kesimpulan
+
+Berdasarkan Praktikum 13 yang telah dilakukan, dapat disimpulkan bahwa pengujian merupakan bagian penting dalam pengembangan aplikasi web. Pengujian fungsional membantu memastikan setiap fitur berjalan sesuai kebutuhan, sedangkan debugging membantu menemukan dan menganalisis kesalahan pada aplikasi.
+
+Audit performa dilakukan untuk mengevaluasi kondisi halaman, sementara usability testing digunakan untuk mengetahui kemudahan aplikasi berdasarkan pengalaman pengguna. Berdasarkan hasil kuesioner dari tiga responden, diperoleh rata-rata penilaian sebesar 4,06 dari skala 5.
+
+Selain itu, pengembangan Pagination dan pencarian AJAX menggunakan Fetch API membuat proses menampilkan dan mencari data barang menjadi lebih praktis tanpa harus memuat ulang seluruh halaman.
+
+Dengan adanya pengujian dan evaluasi ini, aplikasi dapat diketahui kondisinya serta memiliki beberapa rekomendasi untuk pengembangan selanjutnya.
+
+## 14. Pertanyaan Refleksi
+
+### 1. Apa perbedaan functional testing dan non-functional testing? Berikan contohnya.
+
+Functional testing digunakan untuk menguji apakah fitur aplikasi berjalan sesuai fungsinya. Contohnya adalah pengujian login, tambah barang, ubah barang, dan hapus barang.
+
+Non-functional testing digunakan untuk menguji kualitas aplikasi, seperti performa, keamanan, dan kemudahan penggunaan.
+
+### 2. Mengapa test case harus memiliki expected result dan actual result?
+
+Expected result merupakan hasil yang diharapkan, sedangkan actual result merupakan hasil yang benar-benar diperoleh saat pengujian. Keduanya diperlukan untuk membandingkan hasil pengujian dan menentukan apakah suatu fitur berhasil atau gagal.
+
+### 3. Bagaimana cara membedakan masalah pada frontend, backend, database, dan API?
+
+Masalah frontend biasanya berkaitan dengan tampilan atau interaksi pengguna. Masalah backend berkaitan dengan proses yang dijalankan pada server. Masalah database berkaitan dengan penyimpanan dan pengambilan data, sedangkan masalah API berkaitan dengan komunikasi antara aplikasi dan server.
+
+### 4. Mengapa error detail tidak boleh ditampilkan pada aplikasi production?
+
+Error detail dapat memperlihatkan informasi internal aplikasi, seperti struktur file atau konfigurasi server. Informasi tersebut sebaiknya tidak ditampilkan kepada pengguna karena dapat menimbulkan risiko keamanan. Detail kesalahan sebaiknya disimpan dalam log server.
+
+### 5. Indikator apa saja yang dapat digunakan untuk mengukur performa aplikasi web?
+
+Beberapa indikator yang dapat digunakan adalah waktu respons, ukuran halaman, jumlah request, waktu pemuatan resource, dan hasil audit Lighthouse. Indikator tersebut membantu mengetahui kondisi performa aplikasi.
+
+### 6. Temuan usability apa yang paling menghambat pengguna dan bagaimana cara memperbaikinya?
+
+Usability testing dapat membantu menemukan bagian aplikasi yang masih membingungkan pengguna, misalnya navigasi atau penggunaan formulir. Perbaikannya dapat dilakukan dengan memperjelas label menu, memberikan pesan validasi, dan membuat tampilan lebih konsisten.
+
+### 7. Mengapa pengujian ulang perlu dilakukan setelah memperbaiki kode?
+
+Pengujian ulang diperlukan untuk memastikan bahwa perbaikan berhasil menyelesaikan masalah dan tidak menimbulkan kesalahan baru pada fitur lainnya.
+
+## 15. Referensi
+
+1. Modul Praktikum 13 -- Testing, Debugging, Evaluasi Performa dan Usability.
+2. PHP Documentation: https://www.php.net/docs.php
+3. MDN Web Docs: https://developer.mozilla.org/
+4. Chrome DevTools Documentation: https://developer.chrome.com/docs/devtools/
