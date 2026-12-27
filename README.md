@@ -817,47 +817,47 @@ Seluruh skenario pengujian berikut telah berhasil dijalankan.
 
 **A. Login dan Autentikasi**
 
-![Login Valid](Praktikum%2013/screenshot13/loginvalid.png)
+![Login Valid](praktikum%2013/screenshot13/loginvalid.png)
 
-![Login Tidak Valid](Praktikum%2013/screenshot13/logintidakvalid.png)
+![Login Tidak Valid](praktikum%2013/screenshot13/logintidakvalid.png)
 
-![Akses Tanpa Sesi](Praktikum%2013/screenshot13/aksestanpasesi.png)
+![Akses Tanpa Sesi](praktikum%2013/screenshot13/aksestanpasesi.png)
 
 **B. Pengelolaan Data Barang**
 
-![Create Barang](Praktikum%2013/screenshot13/createbarang.png)
+![Create Barang](praktikum%2013/screenshot13/createbarang.png)
 
-![Validasi Form](Praktikum%2013/screenshot13/validasiform.png)
+![Validasi Form](praktikum%2013/screenshot13/validasiform.png)
 
-![Update Barang](Praktikum%2013/screenshot13/updatebarang.png)
+![Update Barang](praktikum%2013/screenshot13/updatebarang.png)
 
-![Delete Barang](Praktikum%2013/screenshot13/deletebarang.png)
+![Delete Barang](praktikum%2013/screenshot13/deletebarang.png)
 
 **C. Pengujian API**
 
-![API Valid](Praktikum%2013/screenshot13/APIvalid.png)
+![API Valid](praktikum%2013/screenshot13/APIvalid.png)
 
-![API Invalid](Praktikum%2013/screenshot13/APIinvalid.png)
+![API Invalid](praktikum%2013/screenshot13/APIinvalid.png)
 
 **D. Pagination dan Pencarian AJAX**
 
-![Pagination Halaman 1](Praktikum%2013/screenshot13/paginationhalaman1.png)
+![Pagination Halaman 1](praktikum%2013/screenshot13/paginationhalaman1.png)
 
-![Pagination Halaman 2](Praktikum%2013/screenshot13/paginationhalaman2.png)
+![Pagination Halaman 2](praktikum%2013/screenshot13/paginationhalaman2.png)
 
-![Pencarian Berhasil](Praktikum%2013/screenshot13/pencarianberhasil.png)
+![Pencarian Berhasil](praktikum%2013/screenshot13/pencarianberhasil.png)
 
-![Pencarian Kosong](Praktikum%2013/screenshot13/pencariankosong.png)
+![Pencarian Kosong](praktikum%2013/screenshot13/pencariankosong.png)
 
-![Pencarian dari Halaman Akhir](Praktikum%2013/screenshot13/pencariandarihalamanakhir.png)
+![Pencarian dari Halaman Akhir](praktikum%2013/screenshot13/pencariandarihalamanakhir.png)
 
-![Input Pencarian Kosong](Praktikum%2013/screenshot13/inputpencariankosong.png)
+![Input Pencarian Kosong](praktikum%2013/screenshot13/inputpencariankosong.png)
 
-![Request Gagal](Praktikum%2013/screenshot13/requestgagal.png)
+![Request Gagal](praktikum%2013/screenshot13/requestgagal.png)
 
 **E. Logout**
 
-![Logout](Praktikum%2013/screenshot13/logout.png)
+![Logout](praktikum%2013/screenshot13/logout.png)
 
 ## 5. Debugging
 
@@ -899,15 +899,15 @@ Penanganan request juga diperiksa melalui Network untuk memastikan proses komuni
 
 ### 5.5 Dokumentasi Debugging
 
-![Developer Tools](Praktikum%2013/screenshot13/developertools.png)
+![Developer Tools](praktikum%2013/screenshot13/developertools.png)
 
-![Debug Console](Praktikum%2013/screenshot13/debugconsole.png)
+![Debug Console](praktikum%2013/screenshot13/debugconsole.png)
 
-![Debug Network API](Praktikum%2013/screenshot13/debugnetworkAPI.png)
+![Debug Network API](praktikum%2013/screenshot13/debugnetworkAPI.png)
 
-![Debug Payload](Praktikum%2013/screenshot13/debugpayload.png)
+![Debug Payload](praktikum%2013/screenshot13/debugpayload.png)
 
-![Debug Response](Praktikum%2013/screenshot13/debugresponse.png)
+![Debug Response](praktikum%2013/screenshot13/debugresponse.png)
 
 ## 6. Evaluasi Performa
 
@@ -929,11 +929,11 @@ Evaluasi dilakukan menggunakan fitur audit pada browser. Aspek yang diperhatikan
 
 **A. Halaman Daftar Barang**
 
-![Audit Performa Barang](Praktikum%2013/screenshot13/auditperformabarang.png)
+![Audit Performa Barang](praktikum%2013/screenshot13/auditperformabarang.png)
 
 **B. Halaman Login**
 
-![Audit Performa Login](Praktikum%2013/screenshot13/auditperformalogin.png)
+![Audit Performa Login](praktikum%2013/screenshot13/auditperformalogin.png)
 
 Kedua halaman telah diperiksa menggunakan fitur audit performa browser. Hasil pemeriksaan didokumentasikan melalui screenshot sebagai bukti evaluasi.
 
